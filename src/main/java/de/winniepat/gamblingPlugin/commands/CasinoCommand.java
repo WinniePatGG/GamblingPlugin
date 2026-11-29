@@ -22,6 +22,8 @@ import java.util.UUID;
 
 public class CasinoCommand implements CommandExecutor, TabCompleter {
 
+    private static final String HOLOGRAM_TAG = "gambling_hologram";
+
     private static final List<String> SUBCOMMANDS = Collections.unmodifiableList(Arrays.asList(
             "menu", "slots", "roulette", "blackjack", "mines", "crash", "wheel", "coinflip",
             "double", "case", "daily", "stats", "leaderboard", "hologram", "update", "reload",
@@ -111,6 +113,25 @@ public class CasinoCommand implements CommandExecutor, TabCompleter {
                     return true;
                 }
                 Player p = (Player) sender;
+                if (args.length > 1) {
+                    String action = args[1].toLowerCase();
+                    if ("remove".equals(action) || "delete".equals(action) || "clear".equals(action)) {
+                        if (!p.isOp()) {
+                            p.sendMessage("§cYou need operator permission to use this command.");
+                            return true;
+                        }
+                        int removed = removeNearbyHolograms(p);
+                        if (removed > 0) {
+                            p.sendMessage("§aRemoved " + removed + " hologram stand" + (removed == 1 ? "" : "s") + ".");
+                        } else {
+                            p.sendMessage("§eNo casino holograms found nearby.");
+                        }
+                        return true;
+                    }
+                    p.sendMessage("§eUsage: /casino hologram [remove]");
+                    return true;
+                }
+
                 Location base = p.getLocation();
                 List<Map.Entry<UUID, Double>> topEntries = new ArrayList<>(
                         GamblingPlugin.getInstance().getPlayerData().getWins().entrySet());
@@ -129,7 +150,7 @@ public class CasinoCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
             default:
-                sender.sendMessage("§eUsage: /casino <menu|stats [player]|slots|blackjack|mines|crash|wheel|coinflip|roulette|double|case|daily|leaderboard|hologram|update|reload|enableresourcepack [auto|<url> [hash]]|disableresourcepack>");
+                sender.sendMessage("§eUsage: /casino <menu|stats [player]|slots|blackjack|mines|crash|wheel|coinflip|roulette|double|case|daily|leaderboard|hologram [remove]|update|reload|enableresourcepack [auto|<url> [hash]]|disableresourcepack>");
                 return true;
         }
     }
@@ -341,7 +362,29 @@ public class CasinoCommand implements CommandExecutor, TabCompleter {
             stand.setMarker(true);
             stand.setCustomNameVisible(true);
             stand.setCustomName(text);
+            stand.addScoreboardTag(HOLOGRAM_TAG);
         });
+    }
+
+    private static int removeNearbyHolograms(Player player) {
+        int removed = 0;
+        for (org.bukkit.entity.Entity entity : player.getWorld().getNearbyEntities(player.getLocation(), 5, 5, 5)) {
+            if (!(entity instanceof ArmorStand)) continue;
+            ArmorStand stand = (ArmorStand) entity;
+            if (stand.getScoreboardTags().contains(HOLOGRAM_TAG) || isLegacyHologram(stand)) {
+                stand.remove();
+                removed++;
+            }
+        }
+        return removed;
+    }
+
+    private static boolean isLegacyHologram(ArmorStand stand) {
+        if (stand.isVisible() || !stand.isMarker() || !stand.isCustomNameVisible()) return false;
+        String name = stand.getCustomName();
+        if (name == null) return false;
+        if ("§6§lCasino Top Winners".equals(name)) return true;
+        return name.matches("§e\\d+\\. §f.+ §a\\$\\d+");
     }
 
     @Override
@@ -349,7 +392,13 @@ public class CasinoCommand implements CommandExecutor, TabCompleter {
         if (args == null || args.length == 0 || args.length > 2) {
             return Collections.emptyList();
         }
-        if (args.length == 2 && "stats".equalsIgnoreCase(args[0])) {
+        if (args.length == 2) {
+            if ("hologram".equalsIgnoreCase(args[0])) {
+                String partial = args[1].toLowerCase();
+                List<String> result = new ArrayList<>();
+                if ("remove".startsWith(partial)) result.add("remove");
+                return result;
+            }
             return Collections.emptyList();
         }
         String partial = args[0].toLowerCase();

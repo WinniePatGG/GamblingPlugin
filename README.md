@@ -41,6 +41,7 @@ A Minecraft casino/gambling plugin for Paper 1.16.3 - 26.2 with Vault economy su
 /casino stats <player>     show another player's casino history
 /casino leaderboard        aliases: top, lb
 /casino hologram           spawn a top-winners hologram where you stand
+/casino hologram remove    remove nearby casino holograms (admin only)
 /casino reload             admin only
 /casino update             admin only
 ```
