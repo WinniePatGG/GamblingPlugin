@@ -69,6 +69,20 @@ coinflip:
   bet-cost: 100.0
   payout: 1.95
 
+# Video poker (Jacks or Better). Payouts are TOTAL money returned per $1 bet.
+poker:
+  bet-cost: 100.0
+  payouts:
+    royal-flush: 250.0
+    straight-flush: 50.0
+    four-of-a-kind: 25.0
+    full-house: 9.0
+    flush: 6.0
+    straight: 4.0
+    three-of-a-kind: 3.0
+    two-pair: 2.0
+    jacks-or-better: 1.0
+
 # Weighted wheel segments. multiplier = TOTAL money returned per $1 bet (0 = lose).
 # Weights are relative and get spread across the 28 wheel slots automatically.
 wheel:
@@ -92,6 +106,7 @@ stations:
   crash: ""
   wheel: ""
   coinflip: ""
+  poker: ""
   double: ""
   case: ""
 

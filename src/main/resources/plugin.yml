@@ -5,11 +5,11 @@ api-version: '1.16'
 folia-supported: true
 load: STARTUP
 authors: [ WinniePatGG ]
-description: Casino games (slots, roulette, blackjack, mines, crash, wheel and more) with Vault economy support
+description: Casino games (slots, roulette, blackjack, mines, crash, wheel, poker and more) with Vault economy support
 website: https://winniepat.de
 depend: [Vault]
 commands:
   casino:
     description: Casino command hub - no arguments opens the lobby menu
-    usage: /casino <menu|stats [player]|slots|blackjack|mines|crash|wheel|coinflip|roulette|double|case|daily|leaderboard|hologram [remove]|update|reload|enableresourcepack [auto|<url> [hash]]|disableresourcepack>
+    usage: /casino <menu|stats [player]|slots|blackjack|mines|crash|wheel|coinflip|roulette|poker|double|case|daily|leaderboard|hologram [remove]|update|reload|enableresourcepack [auto|<url> [hash]]|disableresourcepack>
     aliases: [games, gamble]

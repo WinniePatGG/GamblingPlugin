@@ -17,6 +17,7 @@
       { "threshold": 1012, "model": { "type": "minecraft:model", "model": "gambling:item/action_leave" } },
       { "threshold": 1013, "model": { "type": "minecraft:model", "model": "gambling:item/stand" } },
       { "threshold": 1014, "model": { "type": "minecraft:model", "model": "gambling:item/double_blackjack" } },
+      { "threshold": 1015, "model": { "type": "minecraft:model", "model": "gambling:item/poker" } },
       { "threshold": 1200, "model": { "type": "minecraft:model", "model": "gambling:item/blackjack" } },
       { "threshold": 1253, "model": { "type": "minecraft:model", "model": "gambling:item/blackjack_card" } }
     ],

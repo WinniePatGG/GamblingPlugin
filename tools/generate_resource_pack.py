@@ -119,8 +119,9 @@ def main():
         "crash": ("orange", "C"), "wheel": ("purple", "W"),
         "coinflip": ("gold", "C"), "double": ("teal", "2"),
         "case": ("blue", "C"), "bet": ("gold", "$"),
-        "hit": ("green", "H"), "double_action": ("gold", "2"),
-        "stand": ("red", "S"),
+        "hit": ("green", "H"), "action_leave": ("red", "X"),
+        "stand": ("red", "S"), "double_blackjack": ("gold", "2"),
+        "poker": ("purple", "P"),
     }
     for name, (color, mark) in icons.items():
         icon(name, PALETTE[color], mark)

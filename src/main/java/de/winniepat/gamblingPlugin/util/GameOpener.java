@@ -57,6 +57,9 @@ public final class GameOpener {
             case "wheel":
                 WheelGUI.open(player, bet);
                 return;
+            case "poker":
+                PokerGUI.open(player, bet);
+                return;
             default:
                 MenuGUI.open(player);
                 return;

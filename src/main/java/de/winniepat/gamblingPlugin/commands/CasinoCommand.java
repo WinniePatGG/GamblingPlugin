@@ -26,7 +26,7 @@ public class CasinoCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBCOMMANDS = Collections.unmodifiableList(Arrays.asList(
             "menu", "slots", "roulette", "blackjack", "mines", "crash", "wheel", "coinflip",
-            "double", "case", "daily", "stats", "leaderboard", "hologram", "update", "reload",
+            "poker", "double", "case", "daily", "stats", "leaderboard", "hologram", "update", "reload",
             "enableresourcepack", "disableresourcepack"));
 
     @Override
@@ -49,6 +49,7 @@ public class CasinoCommand implements CommandExecutor, TabCompleter {
             case "crash":
             case "wheel":
             case "coinflip":
+            case "poker":
             case "double": {
                 if (!(sender instanceof Player)) {
                     sender.sendMessage("Only players can use this command.");
@@ -150,7 +151,7 @@ public class CasinoCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
             default:
-                sender.sendMessage("§eUsage: /casino <menu|stats [player]|slots|blackjack|mines|crash|wheel|coinflip|roulette|double|case|daily|leaderboard|hologram [remove]|update|reload|enableresourcepack [auto|<url> [hash]]|disableresourcepack>");
+                sender.sendMessage("§eUsage: /casino <menu|stats [player]|slots|blackjack|mines|crash|wheel|coinflip|roulette|poker|double|case|daily|leaderboard|hologram [remove]|update|reload|enableresourcepack [auto|<url> [hash]]|disableresourcepack>");
                 return true;
         }
     }

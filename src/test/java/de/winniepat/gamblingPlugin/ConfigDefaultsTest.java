@@ -27,6 +27,7 @@ class ConfigDefaultsTest {
                     "mines:",
                     "crash:",
                     "coinflip:",
+                    "poker:",
                     "wheel:",
                     "stations:",
                     "daily-reward:",

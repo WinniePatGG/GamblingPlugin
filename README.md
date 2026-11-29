@@ -3,13 +3,14 @@
 A Minecraft casino/gambling plugin for Paper 1.16.3 - 26.2 with Vault economy support.
 
 ## Features
-- **9 games** in one plugin, all playable from the new Casino Lobby menu:
+- **10 games** in one plugin, all playable from the new Casino Lobby menu:
   - Slot machine with configurable bets, multipliers, daily free spin and win streak bonus.
   - **Blackjack** vs the dealer — Hit / Double / Stand, animated dealer draws, configurable payouts, forced stand if you close mid-hand.
   - **Mines** (Stake-style 5x5 grid) — reveal gems, dodge mines, cash out any time, fair house-edged multipliers.
   - **Crash** — ride a rising multiplier and cash out before it crashes; auto cash-out if you leave.
   - **Wheel of Fortune** — weighted segments spread across a spinning ring with deceleration.
   - **Coinflip** — heads or tails with a flipping animation.
+  - **Video Poker** (Jacks or Better) — hold and draw for the best hand, configurable paytable.
   - Roulette (red/green/black on a spinning ring).
   - Double or Nothing.
   - CS:GO-style case opening.
@@ -34,6 +35,7 @@ A Minecraft casino/gambling plugin for Paper 1.16.3 - 26.2 with Vault economy su
 /casino crash
 /casino wheel
 /casino coinflip
+/casino poker
 /casino double
 /casino case
 /casino daily
@@ -57,6 +59,7 @@ Everything is configured in `config.yml` (apply changes with `/casino reload`):
 - Mines count (1-24) and house edge.
 - Crash house edge, growth speed and maximum multiplier.
 - Coinflip payout.
+- Video Poker paytable (`poker.payouts.*`) with total-return multipliers per hand.
 - Wheel segments: multiplier, relative weight and color per tier.
 - Station blocks under `stations.<game>: BLOCK_MATERIAL` (empty string disables).
 - Daily reward amount, audio and particles.

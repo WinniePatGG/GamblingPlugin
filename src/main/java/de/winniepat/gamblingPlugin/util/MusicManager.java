@@ -8,6 +8,7 @@ import de.winniepat.gamblingPlugin.gui.game.BlackjackGame;
 import de.winniepat.gamblingPlugin.gui.game.CoinflipGame;
 import de.winniepat.gamblingPlugin.gui.game.CrashGame;
 import de.winniepat.gamblingPlugin.gui.game.MinesGame;
+import de.winniepat.gamblingPlugin.gui.game.PokerGame;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
@@ -48,6 +49,7 @@ public final class MusicManager {
         GAME_TITLES.add(CrashGame.TITLE);
         GAME_TITLES.add(CoinflipGame.TITLE);
         GAME_TITLES.add(WheelGUI.TITLE);
+        GAME_TITLES.add(PokerGame.TITLE);
         GAME_TITLES.add("§6Slot Machine");
         GAME_TITLES.add("§aDouble or Nothing");
         GAME_TITLES.add("Choose a Color to Bet");

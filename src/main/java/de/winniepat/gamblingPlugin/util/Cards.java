@@ -20,6 +20,25 @@ public final class Cards {
         return RANKS[random.nextInt(RANKS.length)] + SUITS[random.nextInt(SUITS.length)];
     }
 
+    public static java.util.List<String> newShuffledDeck(Random random) {
+        java.util.List<String> deck = new java.util.ArrayList<>(52);
+        for (String suit : SUITS) {
+            for (String rank : RANKS) {
+                deck.add(rank + suit);
+            }
+        }
+        java.util.Collections.shuffle(deck, random);
+        return deck;
+    }
+
+    public static String rankOf(String card) {
+        return card.substring(0, card.length() - 1);
+    }
+
+    public static char suitOf(String card) {
+        return card.charAt(card.length() - 1);
+    }
+
     public static int value(List<String> hand) {
         int total = 0;
         int aces = 0;

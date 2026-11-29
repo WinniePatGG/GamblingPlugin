@@ -29,6 +29,7 @@ public class MenuGUI implements Listener {
     public static final int SLOT_WHEEL = 15;
     public static final int SLOT_COINFLIP = 16;
     public static final int SLOT_DOUBLE = 20;
+    public static final int SLOT_POKER = 21;
     public static final int SLOT_CASE = 22;
     public static final int SLOT_DAILY = 24;
     public static final int SLOT_LEADERBOARD = 38;
@@ -52,6 +53,7 @@ public class MenuGUI implements Listener {
         double crashCost = GamblingPlugin.getInstance().getConfig().getDouble("crash.bet-cost", 100.0);
         double wheelCost = GamblingPlugin.getInstance().getConfig().getDouble("wheel.bet-cost", 100.0);
         double coinflipCost = GamblingPlugin.getInstance().getConfig().getDouble("coinflip.bet-cost", 100.0);
+        double pokerCost = GamblingPlugin.getInstance().getConfig().getDouble("poker.bet-cost", 100.0);
         double doubleCost = GamblingPlugin.getInstance().getConfig().getDouble("double.entry-cost", 20.0);
         double caseCost = GamblingPlugin.getInstance().getConfig().getDouble("cases.cost", 50.0);
 
@@ -74,6 +76,8 @@ public class MenuGUI implements Listener {
         // row 2
         inv.setItem(SLOT_DOUBLE, CasinoItems.model(Material.PAPER, 1008, "§a§lDouble or Nothing",
                 "§7Keep doubling or walk away.", "§7Entry: §e" + CasinoItems.money(doubleCost)));
+        inv.setItem(SLOT_POKER, CasinoItems.model(Material.PAPER, 1015, "§5§lVideo Poker",
+                "§7Hold and draw for the best hand.", "§7Bet: §e" + CasinoItems.money(pokerCost)));
         inv.setItem(SLOT_CASE, CasinoItems.model(Material.PAPER, 1009, "§b§lCase Opening",
                 "§7CS:GO-style cases. Pays real money.", "§7Case: §e" + CasinoItems.money(caseCost)));
         inv.setItem(SLOT_DAILY, CasinoItems.item(Material.CLOCK, "§e§lDaily Reward",
@@ -131,6 +135,9 @@ public class MenuGUI implements Listener {
                 break;
             case SLOT_COINFLIP:
                 GameOpener.openGame(player, "coinflip");
+                break;
+            case SLOT_POKER:
+                GameOpener.openGame(player, "poker");
                 break;
             case SLOT_DOUBLE:
                 GameOpener.openGame(player, "double");

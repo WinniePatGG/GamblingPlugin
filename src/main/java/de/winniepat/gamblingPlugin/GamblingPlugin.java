@@ -140,6 +140,7 @@ public final class GamblingPlugin extends JavaPlugin {
         CrashGUI.clearState();
         CoinflipGUI.clearState();
         WheelGUI.clearState();
+        PokerGUI.clearState();
         ActiveGames.clear();
         MusicManager.clearAll();
         stopHttpServer();
@@ -155,6 +156,7 @@ public final class GamblingPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new CrashGUI(), this);
         getServer().getPluginManager().registerEvents(new CoinflipGUI(), this);
         getServer().getPluginManager().registerEvents(new WheelGUI(), this);
+        getServer().getPluginManager().registerEvents(new PokerGUI(), this);
         getServer().getPluginManager().registerEvents(new BetSelectionGUI(), this);
     }
 
