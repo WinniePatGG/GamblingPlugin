@@ -64,10 +64,12 @@ public final class GamblingPlugin extends JavaPlugin {
                     + ". The plugin may not work correctly.");
         }
 
-        if (!setupEconomy()) {
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
+        getServer().getGlobalRegionScheduler().run(this, task -> {
+            if (!setupEconomy()) {
+                getLogger().severe("Could not initialize economy. Disabling plugin.");
+                getServer().getPluginManager().disablePlugin(this);
+            }
+        });
 
         registerCommands();
         registerEvents();
@@ -263,12 +265,10 @@ public final class GamblingPlugin extends JavaPlugin {
      * Stops hosting and clears the server resource pack.
      */
     public void disableResourcePack() {
-        // Clear the resource pack from all online players (newer Paper API)
+        // Clear the resource pack from all online players (newer Paper API).
+        // On Folia each player must be touched from the thread that owns its region.
         for (Player player : Bukkit.getOnlinePlayers()) {
-            try {
-                java.lang.reflect.Method m = player.getClass().getMethod("removeResourcePacks");
-                m.invoke(player);
-            } catch (Exception ignored) {}
+            Scheduler.runForPlayer(this, player, 1L, () -> removeResourcePacks(player));
         }
 
         // Older API: Server.setResourcePack("") clears it
@@ -464,15 +464,20 @@ public final class GamblingPlugin extends JavaPlugin {
         }
 
         // Newer API: Player.setResourcePack(...) - apply to everyone currently online.
-        // Joining players are handled by ResourcePackListener.
+        // Joining players are handled by ResourcePackListener. On Folia the call must run
+        // on each player's owning region thread.
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            Scheduler.runForPlayer(this, player, 1L, () -> applyResourcePackToPlayer(player));
+        }
+        return true;
+    }
+
+    private void removeResourcePacks(Player player) {
+        if (player == null || !player.isOnline()) return;
         try {
-            for (Player player : Bukkit.getOnlinePlayers()) {
-                applyResourcePackToPlayer(player);
-            }
-            return true;
-        } catch (Exception e) {
-            getLogger().severe("Error applying resource pack to players: " + e.getMessage());
-            return false;
+            java.lang.reflect.Method m = player.getClass().getMethod("removeResourcePacks");
+            m.invoke(player);
+        } catch (Exception ignored) {
         }
     }
 
@@ -526,7 +531,8 @@ public final class GamblingPlugin extends JavaPlugin {
         @EventHandler
         public void onPlayerJoin(PlayerJoinEvent event) {
             if (resourcePackUrl != null) {
-                applyResourcePackToPlayer(event.getPlayer());
+                Player player = event.getPlayer();
+                Scheduler.runForPlayer(GamblingPlugin.this, player, 1L, () -> applyResourcePackToPlayer(player));
             }
         }
     }

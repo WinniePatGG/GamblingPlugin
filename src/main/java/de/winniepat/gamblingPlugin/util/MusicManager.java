@@ -184,7 +184,9 @@ public final class MusicManager {
         }
         SESSIONS.clear();
         GamblingPlugin plugin = GamblingPlugin.getInstance();
-        if (plugin != null && plugin.isEnabled()) {
+        // During shutdown Folia's region threads are no longer available for us to touch
+        // players from the global thread, so only stop sounds immediately on Paper/Spigot.
+        if (!Scheduler.isFolia() && plugin != null && plugin.isEnabled()) {
             for (Player player : plugin.getServer().getOnlinePlayers()) {
                 stopMusic(player);
             }

@@ -8,6 +8,7 @@ authors: [ WinniePatGG ]
 description: Casino games (slots, roulette, blackjack, mines, crash, wheel, poker and more) with Vault economy support
 website: https://winniepat.de
 depend: [Vault]
+softdepend: [openeco]
 commands:
   casino:
     description: Casino command hub - no arguments opens the lobby menu

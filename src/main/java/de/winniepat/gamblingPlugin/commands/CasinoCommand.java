@@ -2,6 +2,7 @@ package de.winniepat.gamblingPlugin.commands;
 
 import de.winniepat.gamblingPlugin.GamblingPlugin;
 import de.winniepat.gamblingPlugin.util.GameOpener;
+import de.winniepat.gamblingPlugin.util.Scheduler;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -373,7 +374,8 @@ public class CasinoCommand implements CommandExecutor, TabCompleter {
             if (!(entity instanceof ArmorStand)) continue;
             ArmorStand stand = (ArmorStand) entity;
             if (stand.getScoreboardTags().contains(HOLOGRAM_TAG) || isLegacyHologram(stand)) {
-                stand.remove();
+                // Entities near a region border can belong to another region on Folia.
+                Scheduler.runForEntity(GamblingPlugin.getInstance(), stand, stand::remove);
                 removed++;
             }
         }

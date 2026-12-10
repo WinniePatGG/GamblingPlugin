@@ -5,7 +5,7 @@ import org.bukkit.Bukkit;
 public final class ServerVersion {
 
     public static final String MIN_SUPPORTED = "1.16.3";
-    public static final String MAX_SUPPORTED = "26.2";
+    public static final String MAX_SUPPORTED = "26.3";
 
     private ServerVersion() {
     }

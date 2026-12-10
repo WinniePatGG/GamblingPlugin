@@ -1,6 +1,6 @@
 # WinniePat's Casino Plugin
 
-A Minecraft casino/gambling plugin for Paper 1.16.3 - 26.2 with Vault economy support.
+A Minecraft casino/gambling plugin for Paper/Folia 1.16.3 - 26.3 with Vault economy support.
 
 ## Features
 - **10 games** in one plugin, all playable from the new Casino Lobby menu:
@@ -23,6 +23,7 @@ A Minecraft casino/gambling plugin for Paper 1.16.3 - 26.2 with Vault economy su
 - Persistent player stats and win leaderboard.
 - Per-player casino history with games played, total wagered, total returned, net profit/loss and largest win.
 - Particle/sound configuration.
+- Folia support (region-aware schedulers, including Folia 26.3).
 
 ## Commands
 ```text
@@ -65,10 +66,16 @@ Everything is configured in `config.yml` (apply changes with `/casino reload`):
 - Daily reward amount, audio and particles.
 
 ## Requirements
-- Paper/Spigot 1.16.3 - 26.2
-- Vault
-- An economy plugin (EssentialsX, etc.)
-- Java 11+ recommended (README build target uses Java 21)
+- Paper/Folia 26.3 (the default build targets the 26.3 API and Java 25)
+- Vault. On Folia use [VaultUnlocked](https://modrinth.com/project/ayRaM8J7) — vanilla Vault is not marked as Folia-compatible and Folia will refuse to load it.
+- An economy plugin (for example The New Economy, which has a Folia build)
+- Java 25+
+
+Legacy Paper/Spigot servers (1.16.3 - 1.21.11, Java 21) can still be targeted with:
+
+```bash
+./gradlew build -PmcVersion=1.21.11-R0.1-SNAPSHOT -PmcServerVersion=1.21.11 -PjavaVersion=21
+```
 
 ## Build
 
